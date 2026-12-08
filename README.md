@@ -1,6 +1,6 @@
 # 🧠 LLM Meta-Agent
 
-An advanced multi-agent AI system built with **Spring Boot 3.5.9 (Java 21)** and **Spring AI 1.1.2**. It coordinates and queries two specialized underlying models (**RecursiveFlint / NexAGI** and **NorthCode**) concurrently, then synthesizes a superior, unified response using **Nvidia Nemotron** as the central synthesis engine.
+An advanced multi-agent AI system built with **Spring Boot 3.5.9 (Java 21)** and **Spring AI 1.1.2**. It coordinates and queries two specialized underlying models (**RecursiveFlint / NexAGI** and **LiquidAi**) concurrently, then synthesizes a superior, unified response using **Nvidia Nemotron** as the central synthesis engine.
 
 Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed stateless authentication, per-user conversational memory, and real-time model inspection.
 
@@ -22,7 +22,7 @@ Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed 
 
 ## ✨ Key Features
 
-- **🔄 Multi-Model Parallel Synthesis**: Concurrently queries **RecursiveFlint** (`recursive/flint-v1.0:free`) and **NorthCode** (`cohere/north-mini-code:free`), then synthesizes a cohesive final response via **Nvidia Nemotron** (`nvidia/nemotron-3.5-super-vl:free`).
+- **🔄 Multi-Model Parallel Synthesis**: Concurrently queries **RecursiveFlint** (`recursive/flint-v1.0:free`) and **LiquidAi** (`cohere/north-mini-code:free`), then synthesizes a cohesive final response via **Nvidia Nemotron** (`nvidia/nemotron-3.5-super-vl:free`).
 - **⚡ Asynchronous Execution**: Powered by `CompletableFuture` to fetch sub-model responses in parallel, dramatically cutting end-to-end response latency.
 - **🔐 JWT Stateless Authentication**: Robust user authentication with JWT stored in secure `HttpOnly` cookies and managed by Spring Security filters.
 - **🧠 Short-Term Chat Memory**: Per-user conversational context tracking using Spring AI `MessageWindowChatMemory` (supports contextual multi-turn conversation).
@@ -49,7 +49,7 @@ flowchart TD
     
     subgraph ParallelExecution ["Parallel Sub-Agent Fetch (CompletableFuture)"]
         D -->|Async Request 1| E["RecursiveFlint (recursive/flint-v1.0:free)"]
-        D -->|Async Request 2| F["NorthCode (cohere/north-mini-code:free)"]
+        D -->|Async Request 2| F["LiquidAi (cohere/north-mini-code:free)"]
     end
     
     E -->|First Model Response| H["Nvidia Nemotron (nvidia/nemotron-3.5-super-vl:free)"]
@@ -61,7 +61,7 @@ flowchart TD
 
 ### Architectural Highlights
 1. **Parallel Execution**: Both sub-agent calls run concurrently with `CompletableFuture.supplyAsync()`.
-2. **Context Window Memory**: NorthCode retains dialogue context across turns with `MessageWindowChatMemory` keyed by authenticated username.
+2. **Context Window Memory**: LiquidAi retains dialogue context across turns with `MessageWindowChatMemory` keyed by authenticated username.
 3. **Synthesis Engine**: Nvidia Nemotron receives the original user request alongside both model outputs and synthesizes them based on instructions in `Preprompt`.
 
 ---
@@ -82,7 +82,7 @@ Focuses on throughput, log-structured storage, and retention:
 ```
 <!-- slide -->
 ```markdown
-### 2️⃣ Sub-Model B: NorthCode (Precise Implementation & Protocol Context)
+### 2️⃣ Sub-Model B: LiquidAi (Precise Implementation & Protocol Context)
 Focuses on protocol mechanics, routing topologies, and code contracts:
 - Emphasizes RabbitMQ's AMQP 0-9-1 flexibility: exchange bindings (topic, direct, headers), DLQs, and manual acks.
 - Notes RabbitMQ memory consumption bottlenecks when millions of messages queue up.
@@ -152,9 +152,9 @@ LLM-Meta-Agent/
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/nvidia/{message}` | Meta-Agent query (Parallel sub-model fetch + Nvidia synthesis) | Authenticated |
 | `GET` | `/api/recursiveflint/{message}` | Direct query to RecursiveFlint model | Authenticated |
-| `GET` | `/api/northcode/{message}` | Direct query to NorthCode model (with chat memory) | Authenticated |
+| `GET` | `/api/northcode/{message}` | Direct query to LiquidAi model (with chat memory) | Authenticated |
 | `GET` | `/api/nvidia/firstmodelresponse` | Retrieve the RecursiveFlint response from the latest synthesis query | Authenticated |
-| `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the NorthCode response from the latest synthesis query | Authenticated |
+| `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the LiquidAi response from the latest synthesis query | Authenticated |
 
 ---
 

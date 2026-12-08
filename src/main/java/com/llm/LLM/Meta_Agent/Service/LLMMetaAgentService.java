@@ -35,7 +35,7 @@ public class LLMMetaAgentService {
 	
 	private ChatClient NvidiaChatClient;
 	private ChatClient RecursiveFlintChatClient;
-	private ChatClient NorthCodeChatClient;
+	private ChatClient LiquidaiChatClient;
 	
 	private String FirstModelResponse;
 	private String SecondModelResponse;
@@ -44,11 +44,11 @@ public class LLMMetaAgentService {
 	private Resource preprompt;
 	
 	public LLMMetaAgentService( 
-			@Qualifier("northcode") ChatModel NorthCodeChatModel,@Qualifier("recursiveflint") ChatModel RecursiveFlintChatModel,
+			@Qualifier("liquidai") ChatModel LiquidaiChatModel,@Qualifier("recursiveflint") ChatModel RecursiveFlintChatModel,
 			@Qualifier("nvidia") ChatModel NvidiaChatModel, ChatMemory chatMemory){
 
 		
-		this.NorthCodeChatClient=ChatClient.builder(NorthCodeChatModel)
+		this.LiquidaiChatClient=ChatClient.builder(LiquidaiChatModel)
 				.defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
 				.build();
 		
@@ -83,8 +83,8 @@ public class LLMMetaAgentService {
 	
 	
 	//NorthCode Model Response will return
-	public String northcodeanswer(@PathVariable String message,Authentication auth){
-		String response=NorthCodeChatClient
+	public String Liquidaianswer(@PathVariable String message,Authentication auth){
+		String response=LiquidaiChatClient
 				.prompt()
 				.user(message)
 				.tools()
@@ -93,7 +93,7 @@ public class LLMMetaAgentService {
 				.content();
 		response=renderer.render(parser.parse(response));
 		
-		System.out.println("\n-----NorthCode Response-----");System.out.println(response);
+		System.out.println("\n-----Liquid AI Response-----");System.out.println(response);
 		return response;
 	}
 	
@@ -103,7 +103,7 @@ public class LLMMetaAgentService {
 	public String nvidiaanswer(@PathVariable String message,Authentication auth){
 		
 		CompletableFuture<String> nexagi=CompletableFuture.supplyAsync(()->recursiveflintanswer(message));
-		CompletableFuture<String> northcode=CompletableFuture.supplyAsync(()->northcodeanswer(message,auth));
+		CompletableFuture<String> northcode=CompletableFuture.supplyAsync(()->Liquidaianswer(message,auth));
 		CompletableFuture.allOf(nexagi,northcode).join();
 
 		String FirstModel_response=nexagi.join();

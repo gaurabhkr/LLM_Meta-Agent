@@ -29,7 +29,7 @@ public class LLMMetaAgentConfiguration {
 	public OpenAiChatModel nexagimodel() {
 		
 		//Making option for custom model and openaiapi they will make an openaichatmodel which is load into chatclient
-		var options=OpenAiChatOptions.builder().model("recursive/flint-v1.0:free").build();
+		var options=OpenAiChatOptions.builder().model("recursive/flint-v1.1:free").build();
 		var openaiapi=OpenAiApi.builder().apiKey(API_KEY).baseUrl(BASE_URL).build();
 		
 		return OpenAiChatModel
@@ -41,10 +41,10 @@ public class LLMMetaAgentConfiguration {
 	}
 	
 	@Bean
-	@Qualifier("northcode")
-	public OpenAiChatModel northcodemodel() {
+	@Qualifier("liquidai")
+	public OpenAiChatModel liquidaimodel() {
 		
-		var options=OpenAiChatOptions.builder().model("cohere/north-mini-code:free").build();
+		var options=OpenAiChatOptions.builder().model("liquid/lfm-3-1.7b:free").build();
 		var openaiapi=OpenAiApi.builder().apiKey(API_KEY).baseUrl(BASE_URL).build();
 		
 		return OpenAiChatModel
