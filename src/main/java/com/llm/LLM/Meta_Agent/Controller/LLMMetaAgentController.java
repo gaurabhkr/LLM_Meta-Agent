@@ -50,8 +50,8 @@ public class LLMMetaAgentController {
 	
 	//Deepseek Model Response will return
 	@ResponseBody
-	@GetMapping("/northcode/{message}")
-	public ResponseEntity<String> perplexityanswer(@PathVariable String message,Authentication auth){
+	@GetMapping("/liquidai/{message}")
+	public ResponseEntity<String> Liquidaianswer(@PathVariable String message,Authentication auth){
 		String response=llmMetaAgentService.Liquidaianswer(message,auth);
 		return ResponseEntity.ok(response);
 	}

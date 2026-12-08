@@ -152,7 +152,7 @@ LLM-Meta-Agent/
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/nvidia/{message}` | Meta-Agent query (Parallel sub-model fetch + Nvidia synthesis) | Authenticated |
 | `GET` | `/api/recursiveflint/{message}` | Direct query to RecursiveFlint model | Authenticated |
-| `GET` | `/api/northcode/{message}` | Direct query to LiquidAi model (with chat memory) | Authenticated |
+| `GET` | `/api/liquidai/{message}` | Direct query to LiquidAi model (with chat memory) | Authenticated |
 | `GET` | `/api/nvidia/firstmodelresponse` | Retrieve the RecursiveFlint response from the latest synthesis query | Authenticated |
 | `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the LiquidAi response from the latest synthesis query | Authenticated |
 
