@@ -40,8 +40,8 @@ public class LLMMetaAgentController {
 	
 	//Gemma Model Response will return
 	@ResponseBody
-	@GetMapping("/recursiveflint/{message}")
-	public ResponseEntity<String> nexagianswer(@PathVariable String message){
+	@GetMapping("/model1/{message}")
+	public ResponseEntity<String> model1answer(@PathVariable String message){
 		String response=llmMetaAgentService.model1answer(message);
 		return ResponseEntity.ok(response);
 	}
@@ -50,8 +50,8 @@ public class LLMMetaAgentController {
 	
 	//Deepseek Model Response will return
 	@ResponseBody
-	@GetMapping("/liquidai/{message}")
-	public ResponseEntity<String> Liquidaianswer(@PathVariable String message,Authentication auth){
+	@GetMapping("/model2/{message}")
+	public ResponseEntity<String> model2answer(@PathVariable String message,Authentication auth){
 		String response=llmMetaAgentService.model2answer(message,auth);
 		return ResponseEntity.ok(response);
 	}
@@ -60,8 +60,8 @@ public class LLMMetaAgentController {
 	
 	//When n(message)--gemini response will not shown , deepseek response not shownn both have same message
 	@ResponseBody
-	@GetMapping("/nvidia/{message}")
-	public ResponseEntity<String> nvidiaanswer(@PathVariable String message,Authentication auth){
+	@GetMapping("/metamodel/{message}")
+	public ResponseEntity<String> metamodelanswer(@PathVariable String message,Authentication auth){
 		String Nvidia_response=llmMetaAgentService.metamodelanswer(message,auth);
 		return ResponseEntity.ok(Nvidia_response);
 	}
@@ -70,14 +70,14 @@ public class LLMMetaAgentController {
 	
 	//When Nvidia endpoint called then it will return the First model prompt
 	@ResponseBody
-	@GetMapping("/nvidia/firstmodelresponse")
+	@GetMapping("/metamodel/firstmodelresponse")
 	public String getfirstmodelresponse() {
 		return llmMetaAgentService.getfirstmodelresponse();
 	}
 	
 	//When Nvidia endpoint called then it will return the Second model prompt
 	@ResponseBody
-	@GetMapping("/nvidia/secondmodelresponse")
+	@GetMapping("/metamodel/secondmodelresponse")
 	public String getsecondmodelresponse() {
 		return llmMetaAgentService.getsecondmodelresponse();
 	}

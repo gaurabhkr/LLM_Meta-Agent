@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LLM Meta Agent — Console</title>
-<meta name="description" content="RecursiveFlint Meta-Agent: one question, several minds. Answers synthesized from LiquidAi and RecursiveFlint.">
+<meta name="description" content="LLM Meta-Agent: one question, several minds. Answers synthesized from Z Ai and LiquidAI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
@@ -738,6 +738,7 @@ button { font-family: inherit; }
 .model-cell .m-name .mark svg { width: 15px; height: 15px; display: block; }
 .model-cell .m-id { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); margin-top: 3px; }
 .model-cell .m-desc { font-size: 13px; color: var(--ink-dim); margin-top: 8px; line-height: 1.5; }
+.model-cell .m-note { font-size: 12px; color: var(--ink-faint); margin-top: 14px; line-height: 1.5; padding-top: 10px; border-top: 1px solid var(--line); }
 
 .modal-foot { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .modal-foot .stack { font-size: 13px; color: var(--ink-faint); }
@@ -939,9 +940,9 @@ body { font-size: 15px; }
       <div class="engine-label">Engine</div>
       <div class="picker" id="picker">
         <select id="model-select" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;">
-          <option value="nvidia" selected>Meta-Agent (Nvidia)</option>
-          <option value="northcode">LiquidAi</option>
-          <option value="recursiveflint">RecursiveFlint</option>
+          <option value="metamodel" selected>Meta-Agent (Nvidia)</option>
+          <option value="model1">Z Ai</option>
+          <option value="model2">LiquidAI</option>
         </select>
 
         <button type="button" class="picker-trigger" id="picker-trigger"
@@ -960,7 +961,7 @@ body { font-size: 15px; }
     </div>
 
     <div class="side-foot">
-      <button type="button" class="iconbtn" id="about-btn" aria-label="About RecursiveFlint">
+      <button type="button" class="iconbtn" id="about-btn" aria-label="About">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
         About
       </button>
@@ -1009,13 +1010,13 @@ body { font-size: 15px; }
             <div>
               <h2 class="empty-head">One question, several minds.</h2>
               <p class="empty-sub">
-                Ask anything. In Meta mode the agent consults <strong>LiquidAi</strong> and
-                <strong>RecursiveFlint</strong>, then synthesizes a single answer. Or pick one model directly.
+                Ask anything. In Meta mode the agent consults <strong>Z Ai</strong> and
+                <strong>LiquidAI</strong>, then synthesizes a single answer. Or pick one model directly.
               </p>
             </div>
             <div class="suggest">
               <button type="button" data-prompt="Explain how a meta-agent synthesizes answers from several language models.">How does synthesis work?</button>
-              <button type="button" data-prompt="Compare the strengths of LiquidAi and RecursiveFlint.">LiquidAi vs RecursiveFlint</button>
+              <button type="button" data-prompt="Compare the strengths of Z Ai and LiquidAI.">Z Ai vs LiquidAI</button>
               <button type="button" data-prompt="Write a short haiku about distributed intelligence.">A haiku about AI</button>
             </div>
           </div>
@@ -1052,11 +1053,11 @@ body { font-size: 15px; }
   </div>
   <div class="synth-body">
     <div class="synth-path" id="synth-path">
-      <span class="synth-node">LiquidAi</span>
+      <span class="synth-node">Z Ai</span>
       <span class="synth-link"><span class="flow"></span></span>
       <span class="synth-core">Meta-Agent</span>
       <span class="synth-link"><span class="flow"></span></span>
-      <span class="synth-node">RecursiveFlint</span>
+      <span class="synth-node">LiquidAI</span>
     </div>
 
     <p class="synth-note" id="synth-note">
@@ -1064,13 +1065,13 @@ body { font-size: 15px; }
     </p>
 
     <div class="source-card">
-      <div class="source-name"><span class="mark" id="northcode-mark"></span> LiquidAi</div>
-      <div class="source-body waiting" id="insight-northcode">Waiting for a query…</div>
+      <div class="source-name"><span class="mark" id="model1-mark"></span> Z Ai</div>
+      <div class="source-body waiting" id="insight-model1">Waiting for a query…</div>
     </div>
 
     <div class="source-card">
-      <div class="source-name"><span class="mark" id="recursiveflint-mark"></span> RecursiveFlint</div>
-      <div class="source-body waiting" id="insight-recursiveflint">Waiting for a query…</div>
+      <div class="source-name"><span class="mark" id="model2-mark"></span> LiquidAI</div>
+      <div class="source-body waiting" id="insight-model2">Waiting for a query…</div>
     </div>
   </div>
 </aside>
@@ -1098,8 +1099,8 @@ body { font-size: 15px; }
 
       <h3>How it works</h3>
       <p>
-        In Meta mode, the agent consults <strong>LiquidAi</strong> and <strong>RecursiveFlint</strong> in
-        parallel. Their responses are then synthesized by <strong>Nvidia Nemotron</strong> into a single,
+        In Meta mode, the agent consults <strong>Z Ai</strong> (Model 1) and <strong>LiquidAI</strong> (Model 2) in
+        parallel. Their responses are then synthesized by <strong>Nvidia</strong> (Model 3) into a single,
         comprehensive answer. You can also talk to either model directly.
       </p>
 
@@ -1115,21 +1116,19 @@ body { font-size: 15px; }
       <h3>Available models</h3>
       <div class="model-row">
         <div class="model-cell">
-          <div class="m-name"><span class="mark" id="nm-mark"></span> Nvidia Nemotron</div>
-          <div class="m-id">nemotron-3-ultra-550b-a55b</div>
-          <p class="m-desc">Synthesizes responses from LiquidAi and RecursiveFlint for optimal accuracy.</p>
+          <div class="m-name"><span class="mark" id="nc-mark"></span> Model 1 — Z Ai</div>
+          <p class="m-desc">Specialized sub-model — deep reasoning &amp; analytical responses.</p>
         </div>
         <div class="model-cell">
-          <div class="m-name"><span class="mark" id="nc-mark"></span> LiquidAi</div>
-          <div class="m-id">north-mini</div>
-          <p class="m-desc">Precise, contextual understanding.</p>
+          <div class="m-name"><span class="mark" id="nx-mark"></span> Model 2 — LiquidAI</div>
+          <p class="m-desc">Specialized sub-model with per-user conversational memory.</p>
         </div>
         <div class="model-cell">
-          <div class="m-name"><span class="mark" id="nx-mark"></span> RecursiveFlint</div>
-          <div class="m-id">recursive/flint-v1.0</div>
-          <p class="m-desc">Deep reasoning and analytical responses.</p>
+          <div class="m-name"><span class="mark" id="nm-mark"></span> Model 3 — Nvidia</div>
+          <p class="m-desc">Central synthesis engine (Meta-Model) — merges Model 1 and Model 2 into a single final answer.</p>
         </div>
       </div>
+      <p class="m-note">Models may change frequently. Slow performance may be due to the service provider because these are free models. Last updated: Dec 21, 2026.</p>
 
       <div class="modal-foot">
         <span class="stack">Built with Spring Boot &amp; Spring AI</span>
@@ -1158,28 +1157,28 @@ body { font-size: 15px; }
      Config & model registry
      ───────────────────────────────────────────── */
   var API = {
-    nvidia: '/api/nvidia/',
-    northcode: '/api/liquidai/',
-    recursiveflint: '/api/recursiveflint/',
+    metamodel: '/api/metamodel/',
+    model1: '/api/model1/',
+    model2: '/api/model2/',
     logout: '/api/logout'
   };
 
   var MODELS = {
-    nvidia: {
-      value: 'nvidia', label: 'Meta-Agent', sub: 'Nvidia Nemotron synthesis',
+    metamodel: {
+      value: 'metamodel', label: 'Meta-Agent', sub: 'Nvidia Nemotron synthesis',
       kind: 'meta', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21M6 6l3.9 3.9M14.1 14.1 18 18M18 6l-3.9 3.9M9.9 14.1 6 18"/></svg>'
     },
-    northcode: {
-      value: 'northcode', label: 'LiquidAi', sub: 'Precise contextual understanding',
+    model1: {
+      value: 'model1', label: 'Z Ai', sub: 'Deep reasoning & analytics',
       kind: 'single', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg>'
     },
-    recursiveflint: {
-      value: 'recursiveflint', label: 'RecursiveFlint', sub: 'Deep reasoning & analytics',
+    model2: {
+      value: 'model2', label: 'LiquidAI', sub: 'Precise contextual understanding',
       kind: 'single', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg>'
     }
   };
 
-  var ORDER = ['nvidia', 'northcode', 'recursiveflint'];
+  var ORDER = ['metamodel', 'model1', 'model2'];
 
   /* ─────────────────────────────────────────────
      Element refs
@@ -1207,15 +1206,15 @@ body { font-size: 15px; }
   var liveText = document.getElementById('live-text');
   var synthPath = document.getElementById('synth-path');
   var synthNote = document.getElementById('synth-note');
-  var insightNorthcode = document.getElementById('insight-northcode');
-  var insightRecursiveflint = document.getElementById('insight-recursiveflint');
+  var insightModel1 = document.getElementById('insight-model1');
+  var insightModel2 = document.getElementById('insight-model2');
   var drawer = document.getElementById('synth-drawer');
   var backdrop = document.getElementById('backdrop');
   var sidebar = document.getElementById('sidebar');
 
   var aboutModal = document.getElementById('about-modal');
 
-  var currentModel = 'nvidia';
+  var currentModel = 'metamodel';
   var busy = false;
   var revealTimers = [];
 
@@ -1348,7 +1347,7 @@ body { font-size: 15px; }
   /* ─────────────────────────────────────────────
      Conversations (frontend-only, localStorage)
      ───────────────────────────────────────────── */
-  var CONV_KEY = 'recursiveflint_conv_v1';
+  var CONV_KEY = 'llm_meta_agent_conv_v1';
   var PLACEHOLDER = 'Ask anything… (Shift+Enter for a new line)';
   var historyList = document.getElementById('history-list');
   var conversations = [];
@@ -1697,10 +1696,10 @@ body { font-size: 15px; }
      Reset / insights / drawers
      ───────────────────────────────────────────── */
   function resetInsights() {
-    insightNorthcode.textContent = 'Waiting for a query…';
-    insightRecursiveflint.textContent = 'Waiting for a query…';
-    insightNorthcode.className = 'source-body waiting';
-    insightRecursiveflint.className = 'source-body waiting';
+    insightModel1.textContent = 'Waiting for a query…';
+    insightModel2.textContent = 'Waiting for a query…';
+    insightModel1.className = 'source-body waiting';
+    insightModel2.className = 'source-body waiting';
   }
 
   function showEmptyState() {
@@ -1954,8 +1953,8 @@ body { font-size: 15px; }
     if (loading) {
       synthPath.classList.add('busy');
       if (MODELS[currentModel].kind === 'meta') {
-        insightNorthcode.textContent = 'Consulted — synthesizing…';
-        insightRecursiveflint.textContent = 'Consulted — synthesizing…';
+        insightModel1.textContent = 'Consulted — synthesizing…';
+        insightModel2.textContent = 'Consulted — synthesizing…';
       }
     } else {
       synthPath.classList.remove('busy');
@@ -1996,19 +1995,19 @@ body { font-size: 15px; }
 
     try {
       if (MODELS[currentModel].kind === 'meta') {
-        insightNorthcode.textContent = 'Synthesized by Meta-Agent';
-        insightRecursiveflint.textContent = 'Synthesized by Meta-Agent';
-        insightNorthcode.className = 'source-body ready';
-        insightRecursiveflint.className = 'source-body ready';
+        insightModel1.textContent = 'Synthesized by Meta-Agent';
+        insightModel2.textContent = 'Synthesized by Meta-Agent';
+        insightModel1.className = 'source-body ready';
+        insightModel2.className = 'source-body ready';
 
-        var response = await queryEndpoint(API.nvidia, message);
+        var response = await queryEndpoint(API.metamodel, message);
         removeThinking(thinking);
         addMessage(response, 'ai');
         conv.messages.push({ role: 'assistant', content: response });
         saveConvs();
         renderSidebar();
       } else {
-        var url = currentModel === 'northcode' ? API.northcode : API.recursiveflint;
+        var url = currentModel === 'model1' ? API.model1 : API.model2;
         var direct = await queryEndpoint(url, message);
         removeThinking(thinking);
         addMessage(direct, 'ai');
@@ -2127,7 +2126,7 @@ body { font-size: 15px; }
      Init
      ───────────────────────────────────────────── */
   buildPicker();
-  selectModel('nvidia', false);
+  selectModel('metamodel', false);
   intro();
   if (!conversations.length) {
     newConversation();
