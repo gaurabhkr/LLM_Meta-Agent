@@ -1,6 +1,6 @@
 # 🧠 LLM Meta-Agent
 
-An advanced multi-agent AI system built with **Spring Boot 3.5.9 (Java 21)** and **Spring AI 1.1.2**. It coordinates and queries two specialized underlying models (**RecursiveFlint / NexAGI** and **LiquidAi**) concurrently, then synthesizes a superior, unified response using **Nvidia Nemotron** as the central synthesis engine.
+An advanced multi-agent AI system built with **Spring Boot 3.5.9 (Java 21)** and **Spring AI 1.1.2**. It coordinates and queries two specialized underlying models (**Model 1** and **Model 2**) concurrently, then synthesizes a superior, unified response using a configurable **Meta-Model** as the central synthesis engine. All three model IDs are externalized via environment variables.
 
 Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed stateless authentication, per-user conversational memory, and real-time model inspection.
 
@@ -22,7 +22,7 @@ Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed 
 
 ## ✨ Key Features
 
-- **🔄 Multi-Model Parallel Synthesis**: Concurrently queries **RecursiveFlint** (`recursive/flint-v1.0:free`) and **LiquidAi** (`cohere/north-mini-code:free`), then synthesizes a cohesive final response via **Nvidia Nemotron** (`nvidia/nemotron-3.5-super-vl:free`).
+- **🔄 Multi-Model Parallel Synthesis**: Concurrently queries two specialized sub-models (**Model 1** and **Model 2**), then synthesizes a cohesive final response via a **Meta-Model**. All model IDs are configurable through environment variables (`MODEL1_ID`, `MODEL2_ID`, `METAMODEL_ID`).
 - **⚡ Asynchronous Execution**: Powered by `CompletableFuture` to fetch sub-model responses in parallel, dramatically cutting end-to-end response latency.
 - **🔐 JWT Stateless Authentication**: Robust user authentication with JWT stored in secure `HttpOnly` cookies and managed by Spring Security filters.
 - **🧠 Short-Term Chat Memory**: Per-user conversational context tracking using Spring AI `MessageWindowChatMemory` (supports contextual multi-turn conversation).
@@ -48,11 +48,11 @@ flowchart TD
     C --> D["LLMMetaAgentService"]
     
     subgraph ParallelExecution ["Parallel Sub-Agent Fetch (CompletableFuture)"]
-        D -->|Async Request 1| E["RecursiveFlint (recursive/flint-v1.0:free)"]
-        D -->|Async Request 2| F["LiquidAi (cohere/north-mini-code:free)"]
+        D -->|Async Request 1| E["Model 1 (MODEL1_ID)"]
+        D -->|Async Request 2| F["Model 2 (MODEL2_ID)"]
     end
     
-    E -->|First Model Response| H["Nvidia Nemotron (nvidia/nemotron-3.5-super-vl:free)"]
+    E -->|First Model Response| H["Meta-Model (METAMODEL_ID)"]
     F -->|Second Model Response| H
     
     H -->|System Preprompt + Synthesized Prompt| I["Final Synthesized Answer"]
@@ -61,8 +61,8 @@ flowchart TD
 
 ### Architectural Highlights
 1. **Parallel Execution**: Both sub-agent calls run concurrently with `CompletableFuture.supplyAsync()`.
-2. **Context Window Memory**: LiquidAi retains dialogue context across turns with `MessageWindowChatMemory` keyed by authenticated username.
-3. **Synthesis Engine**: Nvidia Nemotron receives the original user request alongside both model outputs and synthesizes them based on instructions in `Preprompt`.
+2. **Context Window Memory**: Model 2 retains dialogue context across turns with `MessageWindowChatMemory` keyed by authenticated username.
+3. **Synthesis Engine**: The Meta-Model receives the original user request alongside both model outputs and synthesizes them based on instructions in `Preprompt`.
 
 ---
 
@@ -74,7 +74,7 @@ To see why synthesis produces a superior answer compared to querying a single mo
 
 ````carousel
 ```markdown
-### 1️⃣ Sub-Model A: RecursiveFlint (Deep Analytical Reasoning)
+### 1️⃣ Sub-Model A: Model 1 (Deep Analytical Reasoning)
 Focuses on throughput, log-structured storage, and retention:
 - Highlights Kafka's distributed commit log, sequential disk I/O, and partitioned consumer groups.
 - Analyzes durability: replica sets, `acks=all`, and zero data loss on broker crashes.
@@ -82,7 +82,7 @@ Focuses on throughput, log-structured storage, and retention:
 ```
 <!-- slide -->
 ```markdown
-### 2️⃣ Sub-Model B: LiquidAi (Precise Implementation & Protocol Context)
+### 2️⃣ Sub-Model B: Model 2 (Precise Implementation & Protocol Context)
 Focuses on protocol mechanics, routing topologies, and code contracts:
 - Emphasizes RabbitMQ's AMQP 0-9-1 flexibility: exchange bindings (topic, direct, headers), DLQs, and manual acks.
 - Notes RabbitMQ memory consumption bottlenecks when millions of messages queue up.
@@ -90,7 +90,7 @@ Focuses on protocol mechanics, routing topologies, and code contracts:
 ```
 <!-- slide -->
 ```markdown
-### 3️⃣ Meta-Agent: Nvidia Nemotron (Final Synthesized Output)
+### 3️⃣ Meta-Agent: Meta-Model (Final Synthesized Output)
 Merges analytical depth with implementation precision, eliminating duplication:
 - **Decision Matrix**: Structured trade-off comparison (Throughput vs Flexible Routing).
 - **Architecture Recommendation**: Recommends Kafka for immutable transaction audit trails and event replay, and RabbitMQ for discrete payment routing/commands requiring complex routing keys.
@@ -132,7 +132,7 @@ LLM-Meta-Agent/
 | **Backend & Core** | `Java 21` • `Spring Boot 3.5.9` • `Spring AI 1.1.2` • `Maven` |
 | **Security & Auth** | `Spring Security 6` • `JJWT (io.jsonwebtoken 0.12.6)` • `HttpOnly Cookies` |
 | **AI Integration** | `OpenRouter API` (OpenAI-compatible client via Spring AI) |
-| **Models** | • **Meta-Agent**: `nvidia/nemotron-3.5-super-vl:free`<br>• **Sub-Model A**: `recursive/flint-v1.0:free`<br>• **Sub-Model B**: `cohere/north-mini-code:free` |
+| **Models** | Configurable via environment variables: `MODEL1_ID` (Model 1), `MODEL2_ID` (Model 2), `METAMODEL_ID` (Meta-Model) |
 | **Frontend** | Static HTML5, CSS custom properties (`oklch`), vanilla JS, DOMPurify, GSAP, Three.js |
 
 ---
@@ -150,11 +150,11 @@ LLM-Meta-Agent/
 
 | Method | Endpoint | Description | Access |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/nvidia/{message}` | Meta-Agent query (Parallel sub-model fetch + Nvidia synthesis) | Authenticated |
-| `GET` | `/api/recursiveflint/{message}` | Direct query to RecursiveFlint model | Authenticated |
-| `GET` | `/api/liquidai/{message}` | Direct query to LiquidAi model (with chat memory) | Authenticated |
-| `GET` | `/api/nvidia/firstmodelresponse` | Retrieve the RecursiveFlint response from the latest synthesis query | Authenticated |
-| `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the LiquidAi response from the latest synthesis query | Authenticated |
+| `GET` | `/api/nvidia/{message}` | Meta-Agent query (parallel sub-model fetch + Meta-Model synthesis) | Authenticated |
+| `GET` | `/api/recursiveflint/{message}` | Direct query to Model 1 | Authenticated |
+| `GET` | `/api/liquidai/{message}` | Direct query to Model 2 (with chat memory) | Authenticated |
+| `GET` | `/api/nvidia/firstmodelresponse` | Retrieve the Model 1 response from the latest synthesis query | Authenticated |
+| `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the Model 2 response from the latest synthesis query | Authenticated |
 
 ---
 
@@ -165,6 +165,7 @@ LLM-Meta-Agent/
 - **Java 21** or higher
 - **Maven** (or use the provided wrapper `mvnw` / `mvnw.cmd`)
 - **OpenRouter API Key** ([openrouter.ai](https://openrouter.ai/))
+- **Model IDs** for the three agents, provided via `MODEL1_ID`, `MODEL2_ID`, `METAMODEL_ID` environment variables
 
 ### Installation & Setup
 
@@ -181,11 +182,17 @@ LLM-Meta-Agent/
    # Linux / macOS
    export SPRING_OPENAI_API_KEY=sk-or-v1-...
    export SPRING_OPENAI_BASE_URL=https://openrouter.ai/api/v1
+   export MODEL1_ID="your_model_1_id"
+   export MODEL2_ID="your_model_2_id"
+   export METAMODEL_ID="your_meta_model_id"
    ```
    ```powershell
    # Windows PowerShell
    $env:SPRING_OPENAI_API_KEY="sk-or-v1-..."
    $env:SPRING_OPENAI_BASE_URL="https://openrouter.ai/api/v1"
+   $env:MODEL1_ID="your_model_1_id"
+   $env:MODEL2_ID="your_model_2_id"
+   $env:METAMODEL_ID="your_meta_model_id"
    ```
 
 3. **Build & Run the Application**
@@ -224,6 +231,9 @@ docker build -t llm-meta-agent .
 docker run -p 8080:8080 \
   -e SPRING_OPENAI_API_KEY="your_api_key" \
   -e SPRING_OPENAI_BASE_URL="https://openrouter.ai/api/v1" \
+  -e MODEL1_ID="your_model_1_id" \
+  -e MODEL2_ID="your_model_2_id" \
+  -e METAMODEL_ID="your_meta_model_id" \
   llm-meta-agent
 ```
 

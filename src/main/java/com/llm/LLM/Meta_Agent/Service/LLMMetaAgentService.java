@@ -33,9 +33,9 @@ public class LLMMetaAgentService {
 	private final Parser parser;
 	private final HtmlRenderer renderer;
 	
-	private ChatClient NvidiaChatClient;
-	private ChatClient RecursiveFlintChatClient;
-	private ChatClient LiquidaiChatClient;
+	private ChatClient MetaModelChatClient;
+	private ChatClient Model1ChatClient;
+	private ChatClient Model2ChatClient;
 	
 	private String FirstModelResponse;
 	private String SecondModelResponse;
@@ -44,17 +44,17 @@ public class LLMMetaAgentService {
 	private Resource preprompt;
 	
 	public LLMMetaAgentService( 
-			@Qualifier("liquidai") ChatModel LiquidaiChatModel,@Qualifier("recursiveflint") ChatModel RecursiveFlintChatModel,
-			@Qualifier("nvidia") ChatModel NvidiaChatModel, ChatMemory chatMemory){
+			@Qualifier("model1") ChatModel Model1ChatModel,@Qualifier("model2") ChatModel Model2ChatModel,
+			@Qualifier("metamodel") ChatModel MetaModelChatModel, ChatMemory chatMemory){
 
 		
-		this.LiquidaiChatClient=ChatClient.builder(LiquidaiChatModel)
+		this.Model2ChatClient=ChatClient.builder(Model2ChatModel)
 				.defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
 				.build();
 		
 		
-		this.RecursiveFlintChatClient=ChatClient.create(RecursiveFlintChatModel);
-		this.NvidiaChatClient=ChatClient.create(NvidiaChatModel);
+		this.Model1ChatClient=ChatClient.create(Model1ChatModel);
+		this.MetaModelChatClient=ChatClient.create(MetaModelChatModel);
 		
 		
 		
@@ -68,23 +68,23 @@ public class LLMMetaAgentService {
 	}
 	
 	
-	//NexAGI Model Response will return
-	public String recursiveflintanswer(@PathVariable String message){
-		String response=RecursiveFlintChatClient
+	//Model 1 Response will return
+	public String model1answer(@PathVariable String message){
+		String response=Model1ChatClient
 				.prompt(message)
 				.call()
 				.content();
 		response=renderer.render(parser.parse(response));
 		
-		System.out.println("\n-----Recursive Flint Response-----");System.out.println(response);
+		System.out.println("\n-----Model 1 Response-----");System.out.println(response);
 		return response;
 	}
 	
 	
 	
-	//NorthCode Model Response will return
-	public String Liquidaianswer(@PathVariable String message,Authentication auth){
-		String response=LiquidaiChatClient
+	//Model 2 Response will return
+	public String model2answer(@PathVariable String message,Authentication auth){
+		String response=Model2ChatClient
 				.prompt()
 				.user(message)
 				.tools()
@@ -93,21 +93,21 @@ public class LLMMetaAgentService {
 				.content();
 		response=renderer.render(parser.parse(response));
 		
-		System.out.println("\n-----Liquid AI Response-----");System.out.println(response);
+		System.out.println("\n-----Model 2 Response-----");System.out.println(response);
 		return response;
 	}
 	
 	
 	
 	//When n(message)--ThinkingMachine response will not shown , NorthCode response not shownn both have same message
-	public String nvidiaanswer(@PathVariable String message,Authentication auth){
+	public String metamodelanswer(@PathVariable String message,Authentication auth){
 		
-		CompletableFuture<String> nexagi=CompletableFuture.supplyAsync(()->recursiveflintanswer(message));
-		CompletableFuture<String> northcode=CompletableFuture.supplyAsync(()->Liquidaianswer(message,auth));
-		CompletableFuture.allOf(nexagi,northcode).join();
+		CompletableFuture<String> model1=CompletableFuture.supplyAsync(()->model1answer(message));
+		CompletableFuture<String> model2=CompletableFuture.supplyAsync(()->model2answer(message,auth));
+		CompletableFuture.allOf(model1,model2).join();
 
-		String FirstModel_response=nexagi.join();
-		String SecondModel_response=northcode.join();
+		String FirstModel_response=model1.join();
+		String SecondModel_response=model2.join();
 		
 		//We have to make this thread safe or remove it 
 		this.FirstModelResponse=FirstModel_response;
@@ -116,18 +116,18 @@ public class LLMMetaAgentService {
 		
 		String prompt=constructprompt(message,FirstModel_response,SecondModel_response);
 		
-		String Nvidia_response=NvidiaChatClient
+		String MetaModel_response=MetaModelChatClient
 				.prompt()
 				.system(preprompt)
 				.user(prompt)
 				.call()
 				.content();
 		
-		Nvidia_response=renderer.render(parser.parse(Nvidia_response));
+		MetaModel_response=renderer.render(parser.parse(MetaModel_response));
 		
-		System.out.println("\n-----Nvidia Response-----");  System.out.println(Nvidia_response);
+		System.out.println("\n-----Nvidia Response-----");  System.out.println(MetaModel_response);
 		
-		return Nvidia_response;
+		return MetaModel_response;
 	}
 	
 	

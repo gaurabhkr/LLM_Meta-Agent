@@ -42,7 +42,7 @@ public class LLMMetaAgentController {
 	@ResponseBody
 	@GetMapping("/recursiveflint/{message}")
 	public ResponseEntity<String> nexagianswer(@PathVariable String message){
-		String response=llmMetaAgentService.recursiveflintanswer(message);
+		String response=llmMetaAgentService.model1answer(message);
 		return ResponseEntity.ok(response);
 	}
 	
@@ -52,7 +52,7 @@ public class LLMMetaAgentController {
 	@ResponseBody
 	@GetMapping("/liquidai/{message}")
 	public ResponseEntity<String> Liquidaianswer(@PathVariable String message,Authentication auth){
-		String response=llmMetaAgentService.Liquidaianswer(message,auth);
+		String response=llmMetaAgentService.model2answer(message,auth);
 		return ResponseEntity.ok(response);
 	}
 	
@@ -62,7 +62,7 @@ public class LLMMetaAgentController {
 	@ResponseBody
 	@GetMapping("/nvidia/{message}")
 	public ResponseEntity<String> nvidiaanswer(@PathVariable String message,Authentication auth){
-		String Nvidia_response=llmMetaAgentService.nvidiaanswer(message,auth);
+		String Nvidia_response=llmMetaAgentService.metamodelanswer(message,auth);
 		return ResponseEntity.ok(Nvidia_response);
 	}
 	
