@@ -14,9 +14,9 @@ Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed 
 | :---: | :---: |
 | <img src="./docs/assets/screenshots/login-screen.png" width="450" alt="Sign-in Console" /> | <img src="./docs/assets/screenshots/meta-agent-console.png" width="450" alt="Meta-Agent Console" /> |
 
-| Interactive Model Picker | Direct Model Inspection (RecursiveFlint) |
+| Interactive Model Picker | Direct Model Inspection (Model 1) |
 | :---: | :---: |
-| <img src="./docs/assets/screenshots/model-picker.png" width="450" alt="Model Picker" /> | <img src="./docs/assets/screenshots/recursive-flint-mode.png" width="450" alt="RecursiveFlint Mode" /> |
+| <img src="./docs/assets/screenshots/model-picker.png" width="450" alt="Model Picker" /> | <img src="./docs/assets/screenshots/recursive-flint-mode.png" width="450" alt="Model 1 Mode" /> |
 
 ---
 
@@ -27,7 +27,7 @@ Features a responsive, retro-futuristic **Terminal console UI** with JWT-backed 
 - **🔐 JWT Stateless Authentication**: Robust user authentication with JWT stored in secure `HttpOnly` cookies and managed by Spring Security filters.
 - **🧠 Short-Term Chat Memory**: Per-user conversational context tracking using Spring AI `MessageWindowChatMemory` (supports contextual multi-turn conversation).
 - **🖥️ Phosphor Terminal UI**: Lightweight single-page interface with Martian Mono typography, real-time typewriter and streaming animations, and zero external frontend build step.
-- **📊 Real-time Model Insights**: Transparently inspect sub-model intermediate outputs via `/api/nvidia/firstmodelresponse` and `/api/nvidia/secondmodelresponse` or the UI synthesis drawer.
+- **📊 Real-time Model Insights**: Transparently inspect sub-model intermediate outputs via `/api/metamodel/firstmodelresponse` and `/api/metamodel/secondmodelresponse` or the UI synthesis drawer.
 - **📝 Externalized Preprompt**: Synthesis prompt rules cleanly decoupled in `classpath:Preprompt` for rapid experimentation and prompt tuning.
 
 ---
@@ -110,7 +110,7 @@ LLM-Meta-Agent/
 │   ├── main/
 │   │   ├── java/com/llm/LLM/Meta_Agent/
 │   │   │   ├── Configuration/       # Beans, OpenAiChatModel qualifiers, ChatMemory, Security
-│   │   │   ├── Controller/          # REST endpoints (/api/nvidia, /api/recursiveflint, etc.)
+│   │   │   ├── Controller/          # REST endpoints (/api/metamodel, /api/model1, /api/model2, etc.)
 │   │   │   ├── Service/             # Multi-agent async orchestrator & JWT generator
 │   │   │   └── LlmMetaAgentApplication.java
 │   │   └── resources/
@@ -150,11 +150,11 @@ LLM-Meta-Agent/
 
 | Method | Endpoint | Description | Access |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/nvidia/{message}` | Meta-Agent query (parallel sub-model fetch + Meta-Model synthesis) | Authenticated |
-| `GET` | `/api/recursiveflint/{message}` | Direct query to Model 1 | Authenticated |
-| `GET` | `/api/liquidai/{message}` | Direct query to Model 2 (with chat memory) | Authenticated |
-| `GET` | `/api/nvidia/firstmodelresponse` | Retrieve the Model 1 response from the latest synthesis query | Authenticated |
-| `GET` | `/api/nvidia/secondmodelresponse` | Retrieve the Model 2 response from the latest synthesis query | Authenticated |
+| `GET` | `/api/metamodel/{message}` | Meta-Agent query (parallel sub-model fetch + Meta-Model synthesis) | Authenticated |
+| `GET` | `/api/model1/{message}` | Direct query to Model 1 | Authenticated |
+| `GET` | `/api/model2/{message}` | Direct query to Model 2 (with chat memory) | Authenticated |
+| `GET` | `/api/metamodel/firstmodelresponse` | Retrieve the Model 1 response from the latest synthesis query | Authenticated |
+| `GET` | `/api/metamodel/secondmodelresponse` | Retrieve the Model 2 response from the latest synthesis query | Authenticated |
 
 ---
 
